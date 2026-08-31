@@ -228,4 +228,37 @@ class ApiService {
     }
   }
 
+    static Future<Map<String, dynamic>> createAvis({
+    required String token,
+    required int demandeId,
+    required int note,
+    String? categorie,
+    String? commentaire,
+  }) async {
+    final url = Uri.parse('${ApiConfig.baseUrl}/avis');
+
+    final response = await http.post(
+      url,
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        'Authorization': 'Bearer $token',
+      },
+      body: jsonEncode({
+        'demande_id': demandeId,
+        'note': note,
+        if (categorie != null) 'categorie': categorie,
+        if (commentaire != null) 'commentaire': commentaire,
+      }),
+    );
+
+    final data = jsonDecode(response.body);
+
+    if (response.statusCode == 201) {
+      return {'success': true, 'data': data};
+    } else {
+      return {'success': false, 'data': data};
+    }
+  }
+
 }

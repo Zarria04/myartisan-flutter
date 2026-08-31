@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'search_screen.dart';
 import '../widgets/main_app_bar.dart';
+import 'mes_demandes_screen.dart';
 
 class ClientHomeScreen extends StatelessWidget {
   const ClientHomeScreen({super.key});
@@ -33,7 +34,11 @@ class ClientHomeScreen extends StatelessWidget {
               height: 60,
               child: ElevatedButton(
                 onPressed: () {
-                  // On créera l'écran "Mes demandes" juste après
+                  // On créera l'écran "Mes demandes" 
+                    Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const MesDemandesScreen()),
+                  );
                 },
                 child: const Text('Mes demandes', style: TextStyle(fontSize: 18)),
               ),

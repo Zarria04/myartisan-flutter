@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import '../services/auth_storage.dart';
-import 'role_selection_screen.dart';
 import '../widgets/main_app_bar.dart';
+import 'demandes_recues_screen.dart';
 
 class ArtisanHomeScreen extends StatelessWidget {
   const ArtisanHomeScreen({super.key});
@@ -21,7 +20,11 @@ class ArtisanHomeScreen extends StatelessWidget {
               height: 60,
               child: ElevatedButton(
                 onPressed: () {
-                  // On créera l'écran "Demandes reçues" juste après
+                  // On créera l'écran "Demandes reçues" 
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => const DemandesRecuesScreen()),
+                  );
                 },
                 child: const Text('Demandes reçues', style: TextStyle(fontSize: 18)),
               ),

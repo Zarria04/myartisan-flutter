@@ -130,15 +130,36 @@ class _ArtisanProfileScreenState extends State<ArtisanProfileScreen> {
             ),
             const SizedBox(height: 24),
 
-            const Text('Avis', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                        const Text('Avis', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             if (_avis.isEmpty) const Text('Aucun avis pour le moment.'),
-            ..._avis.map((a) => Card(
-                  child: ListTile(
-                    title: Text('Note : ${a['note']} / 5'),
-                    subtitle: Text(a['commentaire'] ?? ''),
+            ..._avis.map((a) {
+              final clientUser = a['demande']?['client']?['user'];
+              final nomClient = clientUser != null
+                  ? '${clientUser['prenom'] ?? ''} ${clientUser['nom'] ?? ''}'
+                  : 'Client';
+              return Card(
+                child: ListTile(
+                  title: Row(
+                    children: [
+                      ...List.generate(5, (i) {
+                        return Icon(
+                          i < (a['note'] ?? 0) ? Icons.star : Icons.star_border,
+                          color: Colors.amber,
+                          size: 18,
+                        );
+                      }),
+                      const SizedBox(width: 8),
+                      Text(nomClient,
+                          style: const TextStyle(fontWeight: FontWeight.bold)),
+                    ],
                   ),
-                )),
+                  subtitle: a['commentaire'] != null && a['commentaire'] != ''
+                      ? Text(a['commentaire'])
+                      : null,
+                ),
+              );
+            }),
           ],
         ),
       ),

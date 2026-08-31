@@ -92,13 +92,11 @@ class _SearchScreenState extends State<SearchScreen> {
                 itemBuilder: (context, index) {
                   final artisan = _artisans[index];
                   final user = artisan['user'] ?? {};
+                  final missionsDeclarees = artisan['compteur_missions_declarees'] ?? 0;
+                  final missionsConfirmees = artisan['compteur_missions_confirmees'] ?? 0;
+
                   return Card(
-                    child: ListTile(
-                      title: Text('${user['prenom'] ?? ''} ${user['nom'] ?? ''}'),
-                      subtitle: Text(
-                        '${artisan['secteur_activite'] ?? ''} - ${artisan['ville'] ?? ''}\nTél: ${user['telephone'] ?? ''}',
-                      ),
-                      isThreeLine: true,
+                    child: InkWell(
                       onTap: () {
                         Navigator.push(
                           context,
@@ -107,6 +105,41 @@ class _SearchScreenState extends State<SearchScreen> {
                           ),
                         );
                       },
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${user['prenom'] ?? ''} ${user['nom'] ?? ''}',
+                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              '${artisan['secteur_activite'] ?? ''} - ${artisan['ville'] ?? ''}',
+                              style: const TextStyle(color: Colors.black87),
+                            ),
+                            Text(
+                              'Tél: ${user['telephone'] ?? ''}',
+                              style: const TextStyle(color: Colors.grey),
+                            ),
+                            const SizedBox(height: 8),
+                            Row(
+                              children: [
+                                const Icon(Icons.build, size: 16, color: Colors.orange),
+                                const SizedBox(width: 4),
+                                Text('$missionsDeclarees déclarées',
+                                    style: const TextStyle(fontSize: 12, color: Colors.orange)),
+                                const SizedBox(width: 16),
+                                const Icon(Icons.verified, size: 16, color: Colors.green),
+                                const SizedBox(width: 4),
+                                Text('$missionsConfirmees confirmées',
+                                    style: const TextStyle(fontSize: 12, color: Colors.green)),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
                     ),
                   );
                 },
