@@ -118,67 +118,72 @@ class _DemandesRecuesScreenState extends State<DemandesRecuesScreen> {
                   ? const Center(child: Text('Aucune demande reçue pour le moment.'))
                   : RefreshIndicator(
                       onRefresh: _loadDemandes,
-                      child: ListView.builder(
-                        padding: const EdgeInsets.all(12),
-                        itemCount: _demandes.length,
-                        itemBuilder: (context, index) {
-                          final demande = _demandes[index];
-                          final client = demande['client'];
-                          final clientUser = client?['user'];
-                          final nom = clientUser?['nom'] ?? '';
-                          final prenom = clientUser?['prenom'] ?? '';
-                          final telephone = clientUser?['telephone'] ?? '';
-                          final canal = demande['contact_canal'] ?? '';
-                          final statutClient = demande['statut_client'] ?? 'en_attente';
-                          final statutArtisan = demande['statut_artisan'] ?? 'en_attente';
+                      child: Center(
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 420),
+                          child: ListView.builder(
+                            padding: const EdgeInsets.all(12),
+                            itemCount: _demandes.length,
+                            itemBuilder: (context, index) {
+                              final demande = _demandes[index];
+                              final client = demande['client'];
+                              final clientUser = client?['user'];
+                              final nom = clientUser?['nom'] ?? '';
+                              final prenom = clientUser?['prenom'] ?? '';
+                              final telephone = clientUser?['telephone'] ?? '';
+                              final canal = demande['contact_canal'] ?? '';
+                              final statutClient = demande['statut_client'] ?? 'en_attente';
+                              final statutArtisan = demande['statut_artisan'] ?? 'en_attente';
 
-                          return Card(
-                            margin: const EdgeInsets.only(bottom: 10),
-                            child: Padding(
-                              padding: const EdgeInsets.all(12),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    '$prenom $nom',
-                                    style: const TextStyle(
-                                        fontWeight: FontWeight.bold, fontSize: 16),
-                                  ),
-                                  const SizedBox(height: 4),
-                                  Text('Contact : $canal • $telephone',
-                                      style: const TextStyle(color: Colors.grey)),
-                                  const SizedBox(height: 8),
-                                                                   _buildStatutBadge(statutClient, statutArtisan),
-                                  if (statutArtisan != 'oui') ...[
-                                    const SizedBox(height: 8),
-                                    SizedBox(
-                                      width: double.infinity,
-                                      child: ElevatedButton(
-                                        onPressed: () => _confirmer(demande['id']),
-                                        child: const Text('Confirmer la mission'),
+                              return Card(
+                                margin: const EdgeInsets.only(bottom: 10),
+                                child: Padding(
+                                  padding: const EdgeInsets.all(12),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        '$prenom $nom',
+                                        style: const TextStyle(
+                                            fontWeight: FontWeight.bold, fontSize: 16),
                                       ),
-                                    ),
-                                  ],
-                                  if (statutClient == 'oui' && statutArtisan == 'oui') ...[
-                                    const SizedBox(height: 8),
-                                    SizedBox(
-                                      width: double.infinity,
-                                      child: OutlinedButton.icon(
-                                        onPressed: () => showAvisDialog(
-                                          context,
-                                          demande['id'],
-                                          onSuccess: _loadDemandes,
+                                      const SizedBox(height: 4),
+                                      Text('Contact : $canal • $telephone',
+                                          style: const TextStyle(color: Colors.grey)),
+                                      const SizedBox(height: 8),
+                                      _buildStatutBadge(statutClient, statutArtisan),
+                                      if (statutArtisan != 'oui') ...[
+                                        const SizedBox(height: 8),
+                                        SizedBox(
+                                          width: double.infinity,
+                                          child: ElevatedButton(
+                                            onPressed: () => _confirmer(demande['id']),
+                                            child: const Text('Confirmer la mission'),
+                                          ),
                                         ),
-                                        icon: const Icon(Icons.rate_review),
-                                        label: const Text('Laisser un avis'),
-                                      ),
-                                    ),
-                                  ],
-                                ],
-                              ),
-                            ),
-                          );
-                        },
+                                      ],
+                                      if (statutClient == 'oui' && statutArtisan == 'oui') ...[
+                                        const SizedBox(height: 8),
+                                        SizedBox(
+                                          width: double.infinity,
+                                          child: OutlinedButton.icon(
+                                            onPressed: () => showAvisDialog(
+                                              context,
+                                              demande['id'],
+                                              onSuccess: _loadDemandes,
+                                            ),
+                                            icon: const Icon(Icons.rate_review),
+                                            label: const Text('Laisser un avis'),
+                                          ),
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
                       ),
                     ),
     );
